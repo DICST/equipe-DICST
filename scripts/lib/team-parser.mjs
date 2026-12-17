@@ -85,7 +85,7 @@ export function normalizeRole(raw) {
   const key = stripDiacritics(cleaned).toLowerCase();
   if (key.startsWith('serv')) return 'Servidor';
   if (key.startsWith('bols')) return 'Bolsista';
-  if (key.startsWith('terc')) return 'Terceirizado';
+  if (key.startsWith('terc') || key.startsWith('colab')) return 'Colaborador';
   if (key.startsWith('estag')) return 'Estagiário';
   if (!cleaned || FORBIDDEN_KEYS.has(key)) return 'Colaborador';
   return cleaned;
