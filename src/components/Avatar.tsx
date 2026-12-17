@@ -14,8 +14,8 @@ function getToneClass(role?: MemberRole): string {
   switch (role) {
     case 'Bolsista':
       return 'avatar-tone-bolsista';
-    case 'Terceirizado':
-      return 'avatar-tone-terceirizado';
+    case 'Colaborador':
+      return 'avatar-tone-colaborador';
     case 'Estagiário':
       return 'avatar-tone-estagiario';
     default:

@@ -24,8 +24,8 @@ function getRoleChipClass(role: string): string {
       return 'role-chip role-chip-servidor';
     case 'Bolsista':
       return 'role-chip role-chip-bolsista';
-    case 'Terceirizado':
-      return 'role-chip role-chip-terceirizado';
+    case 'Colaborador':
+      return 'role-chip role-chip-colaborador';
     default:
       return 'role-chip role-chip-estagiario';
   }

@@ -60,7 +60,7 @@ describe('search and filter utils', () => {
       Todos: 40,
       Servidor: 26,
       Bolsista: 11,
-      Terceirizado: 2,
+      Colaborador: 2,
       Estagiário: 1,
     });
     const malicious = [
@@ -72,7 +72,7 @@ describe('search and filter utils', () => {
       Todos: 3,
       Servidor: 0,
       Bolsista: 0,
-      Terceirizado: 0,
+      Colaborador: 0,
       Estagiário: 0,
     });
   });

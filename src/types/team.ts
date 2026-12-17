@@ -1,6 +1,6 @@
-export type MemberRole = 'Servidor' | 'Bolsista' | 'Terceirizado' | 'Estagiário' | string;
+export type MemberRole = 'Servidor' | 'Bolsista' | 'Colaborador' | 'Estagiário' | string;
 
-export type RoleFilter = 'Todos' | 'Servidor' | 'Bolsista' | 'Terceirizado' | 'Estagiário';
+export type RoleFilter = 'Todos' | 'Servidor' | 'Bolsista' | 'Colaborador' | 'Estagiário';
 
 export interface AcademicLink {
   kind: 'lattes' | 'orcid' | 'linkedin' | 'scholar';

@@ -4,7 +4,7 @@ export const ROLE_FILTER_ORDER: RoleFilter[] = [
   'Todos',
   'Servidor',
   'Bolsista',
-  'Terceirizado',
+  'Colaborador',
   'Estagiário',
 ];
 
@@ -12,7 +12,7 @@ export const ROLE_PLURAL_LABELS: Record<RoleFilter, string> = {
   Todos: 'Todos',
   Servidor: 'Servidores',
   Bolsista: 'Bolsistas',
-  Terceirizado: 'Terceirizados',
+  Colaborador: 'Colaboradores',
   Estagiário: 'Estagiários',
 };
 
@@ -51,7 +51,7 @@ export function getRoleCounts(members: TeamMember[]): Record<RoleFilter, number>
     Todos: members.length,
     Servidor: 0,
     Bolsista: 0,
-    Terceirizado: 0,
+    Colaborador: 0,
     Estagiário: 0,
   };
 
