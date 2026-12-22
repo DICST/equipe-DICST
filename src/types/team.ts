@@ -56,7 +56,7 @@ export interface ResolvedInstitutionalPerson {
   roleTitle?: string;
   email: string;
   phone?: string;
-  lattesUrl: string | null;
+  links: AcademicLink[];
   photo: string | null;
   linkedMember: TeamMember | null;
 }

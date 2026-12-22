@@ -14,7 +14,7 @@ function renderApp() {
 }
 
 describe('CCST / DIIAV Team Page', () => {
-  it('renders institutional masthead, 5 anchor tabs, 4 institutional sections, and 40 directory cards', () => {
+  it('renders institutional masthead, 5 anchor tabs, 4 institutional sections, and 38 directory cards', () => {
     renderApp();
 
     expect(
@@ -37,24 +37,24 @@ describe('CCST / DIIAV Team Page', () => {
     expect(screen.queryByText('DIIAV INPE')).not.toBeInTheDocument();
 
     const directory = screen.getByTestId('directory-grid');
-    expect(within(directory).getAllByRole('button')).toHaveLength(40);
-    expect(screen.getByText(/Exibindo 40 de 40 integrantes/i)).toBeInTheDocument();
+    expect(within(directory).getAllByRole('button')).toHaveLength(38);
+    expect(screen.getByText(/Exibindo 38 de 38 integrantes/i)).toBeInTheDocument();
   });
 
   it('filters by role category and by accent-insensitive search query, and recovers from empty state', async () => {
     const user = userEvent.setup();
     renderApp();
 
-    await user.click(screen.getByRole('button', { name: /Bolsistas\s*11/i }));
-    expect(screen.getByText(/Exibindo 11 de 40 integrantes/i)).toBeInTheDocument();
-    expect(within(screen.getByTestId('directory-grid')).getAllByRole('button')).toHaveLength(11);
+    await user.click(screen.getByRole('button', { name: /Bolsistas\s*10/i }));
+    expect(screen.getByText(/Exibindo 10 de 38 integrantes/i)).toBeInTheDocument();
+    expect(within(screen.getByTestId('directory-grid')).getAllByRole('button')).toHaveLength(10);
 
-    await user.click(screen.getByRole('button', { name: /Todos\s*40/i }));
+    await user.click(screen.getByRole('button', { name: /Todos\s*38/i }));
     const searchInput = screen.getByRole('searchbox', {
       name: /Pesquisar integrante/i,
     });
     await user.type(searchInput, 'paulo nobre');
-    expect(screen.getByText(/Exibindo 1 de 40 integrantes/i)).toBeInTheDocument();
+    expect(screen.getByText(/Exibindo 1 de 38 integrantes/i)).toBeInTheDocument();
     expect(within(screen.getByTestId('directory-grid')).getByText('Paulo Nobre')).toBeInTheDocument();
 
     await user.clear(searchInput);
@@ -64,7 +64,7 @@ describe('CCST / DIIAV Team Page', () => {
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /Limpar filtros/i }));
-    expect(screen.getByText(/Exibindo 40 de 40 integrantes/i)).toBeInTheDocument();
+    expect(screen.getByText(/Exibindo 38 de 38 integrantes/i)).toBeInTheDocument();
   });
 
   it('opens an accessible profile dialog with description, copyable email, and safe external links', async () => {
@@ -112,5 +112,22 @@ describe('CCST / DIIAV Team Page', () => {
     );
     const dialog = screen.getByRole('dialog');
     expect(within(dialog).getByText(/Geógrafa sanitarista/i)).toBeInTheDocument();
+  });
+
+  it('shows the same clickable academic links on institutional and directory cards', () => {
+    renderApp();
+    for (const id of ['sec-chefia', 'directory-grid']) {
+      const area = within(screen.getByTestId(id));
+      for (const kind of ['Lattes', 'ORCID', 'Scholar']) {
+        const link = area.getByRole('link', { name: new RegExp(`^${kind} de Jussara Rafael Angelo`) });
+        expect(link).toHaveAttribute('target', '_blank');
+      }
+    }
+    const grid = within(screen.getByTestId('directory-grid'));
+    expect(grid.getByRole('link', { name: /^LinkedIn de Pedro R\. Andrade/ })).toHaveAttribute(
+      'href',
+      'https://www.linkedin.com/in/pedro-r-andrade-920956293/',
+    );
+    expect(grid.getByAltText('Pedro R. Andrade')).toBeInTheDocument();
   });
 });

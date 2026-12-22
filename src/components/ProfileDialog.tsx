@@ -1,32 +1,15 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '@astryxdesign/core/Button';
 import { Dialog, DialogHeader } from '@astryxdesign/core/Dialog';
-import type { AcademicLink, TeamMember } from '../types/team';
+import type { TeamMember } from '../types/team';
 import { getSafeMailto, isSafeExternalUrl } from '../utils/security';
 import { MemberAvatar } from './Avatar';
-import {
-  CheckIcon,
-  CopyIcon,
-  ExternalLinkIcon,
-  GoogleScholarIcon,
-  LattesIcon,
-  LinkedInIcon,
-  MailIcon,
-  OrcidIcon,
-  ScopusIcon,
-} from './Icons';
+import { getAcademicIcon } from './CardFooter';
+import { CheckIcon, CopyIcon, ExternalLinkIcon, MailIcon } from './Icons';
 
 interface ProfileDialogProps {
   member: TeamMember | null;
   onClose: () => void;
-}
-
-function getAcademicIcon(link: AcademicLink): ReactNode {
-  if (link.kind === 'lattes') return <LattesIcon width={16} height={16} />;
-  if (link.kind === 'orcid') return <OrcidIcon width={16} height={16} />;
-  if (link.kind === 'linkedin') return <LinkedInIcon width={16} height={16} />;
-  if (link.label === 'Scopus') return <ScopusIcon width={16} height={16} />;
-  return <GoogleScholarIcon width={16} height={16} />;
 }
 
 export function ProfileDialog({ member, onClose }: ProfileDialogProps) {

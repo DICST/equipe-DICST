@@ -4,7 +4,8 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import type { RoleFilter, TeamMember } from '../types/team';
 import { ROLE_FILTER_ORDER, ROLE_PLURAL_LABELS } from '../utils/search';
 import { MemberAvatar } from './Avatar';
-import { ArrowRightIcon, SearchIcon } from './Icons';
+import { CardFooter } from './CardFooter';
+import { SearchIcon } from './Icons';
 
 interface DirectorySectionProps {
   totalMembers: number;
@@ -155,18 +156,9 @@ export function DirectorySection({
         <div className="directory-grid" data-testid="directory-grid">
           {filteredMembers.map((member) => {
             const summaryText = member.researchLine || member.description || 'Integrante CCST / DIIAV';
-            const linkLabels = member.links.map((l) =>
-              l.label === 'Currículo Lattes' ? 'Lattes' : l.label,
-            );
 
             return (
-              <button
-                key={member.id}
-                type="button"
-                className="member-card"
-                onClick={() => onSelectMember(member)}
-                aria-label={`${member.name} — ${member.role}. Abrir perfil detalhado`}
-              >
+              <article key={member.id} className="member-card">
                 <div className="member-card-header">
                   <MemberAvatar
                     name={member.name}
@@ -187,18 +179,13 @@ export function DirectorySection({
 
                 <p className="member-card-line">{summaryText}</p>
 
-                <div className="member-card-footer">
-                  <span className="member-card-links-summary">
-                    {linkLabels.length > 0
-                      ? linkLabels.join(' · ')
-                      : member.email || 'Contato institucional'}
-                  </span>
-                  <span className="member-card-cta" aria-hidden="true">
-                    <span>Perfil</span>
-                    <ArrowRightIcon width={14} height={14} />
-                  </span>
-                </div>
-              </button>
+                <CardFooter
+                  personName={member.name}
+                  links={member.links}
+                  profileLabel={`${member.name} — ${member.role}. Abrir perfil detalhado`}
+                  onOpenProfile={() => onSelectMember(member)}
+                />
+              </article>
             );
           })}
         </div>
