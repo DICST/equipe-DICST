@@ -1,8 +1,8 @@
-import { Button } from '@astryxdesign/core/Button';
 import type { ResolvedInstitutionalSection, TeamMember } from '../types/team';
-import { getSafeMailto, isSafeExternalUrl } from '../utils/security';
+import { getSafeMailto } from '../utils/security';
 import { MemberAvatar } from './Avatar';
-import { ArrowRightIcon, ExternalLinkIcon, MailIcon, PhoneIcon } from './Icons';
+import { CardFooter } from './CardFooter';
+import { ExternalLinkIcon, MailIcon, PhoneIcon } from './Icons';
 
 interface InstitutionalSectionsProps {
   sections: ResolvedInstitutionalSection[];
@@ -53,10 +53,6 @@ export function InstitutionalSections({
           <div className="institutional-grid">
             {section.people.map((person) => {
               const mailto = getSafeMailto(person.email);
-              const safeLattes =
-                person.lattesUrl && isSafeExternalUrl(person.lattesUrl)
-                  ? person.lattesUrl
-                  : null;
 
               return (
                 <article
@@ -97,32 +93,16 @@ export function InstitutionalSections({
                     </div>
                   </div>
 
-                  <div className="inst-card-actions">
-                    {safeLattes ? (
-                      <a
-                        href={safeLattes}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="card-action-link"
-                      >
-                        <span>Currículo Lattes</span>
-                        <ExternalLinkIcon width={14} height={14} />
-                      </a>
-                    ) : (
-                      <span className="card-action-muted">Atendimento institucional</span>
-                    )}
-                    {person.linkedMember && (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        label={`Ver perfil completo de ${person.name}`}
-                        onClick={() => onSelectMember(person.linkedMember!)}
-                        endContent={<ArrowRightIcon width={14} height={14} />}
-                      >
-                        Ver perfil completo
-                      </Button>
-                    )}
-                  </div>
+                  <CardFooter
+                    personName={person.name}
+                    links={person.links}
+                    profileLabel={`Ver perfil completo de ${person.name}`}
+                    onOpenProfile={
+                      person.linkedMember
+                        ? () => onSelectMember(person.linkedMember!)
+                        : undefined
+                    }
+                  />
                 </article>
               );
             })}

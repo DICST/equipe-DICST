@@ -1,4 +1,5 @@
 import type {
+  AcademicLink,
   InstitutionalSectionConfig,
   ResolvedInstitutionalSection,
   TeamMember,
@@ -124,11 +125,18 @@ export function resolveInstitutionalSections(
     ...section,
     people: section.people.map((person) => {
       const linkedMember = byEmail.get(person.email.trim().toLowerCase()) ?? null;
-      const spreadsheetLattes =
-        linkedMember?.links.find((l) => l.kind === 'lattes')?.url ?? null;
-      const candidateLattes = spreadsheetLattes ?? person.fallbackLattesUrl ?? null;
-      const lattesUrl =
-        candidateLattes && isSafeExternalUrl(candidateLattes) ? candidateLattes : null;
+      const links: AcademicLink[] = [...(linkedMember?.links ?? [])];
+      if (
+        person.fallbackLattesUrl &&
+        isSafeExternalUrl(person.fallbackLattesUrl) &&
+        !links.some((l) => l.kind === 'lattes')
+      ) {
+        links.unshift({
+          kind: 'lattes',
+          label: 'Currículo Lattes',
+          url: person.fallbackLattesUrl,
+        });
+      }
 
       return {
         id: person.id,
@@ -137,7 +145,7 @@ export function resolveInstitutionalSections(
         roleTitle: person.roleTitle,
         email: person.email,
         phone: person.phone,
-        lattesUrl,
+        links,
         photo: linkedMember?.photo ?? null,
         linkedMember,
       };

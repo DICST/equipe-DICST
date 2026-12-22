@@ -488,9 +488,78 @@
     text-decoration: underline;
   }
 
-  .card-action-muted {
-    font-size: 0.825rem;
+  /* Rodapé compartilhado por todos os cards de pessoas */
+  .card-footer {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid var(--ccst-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 36px;
+    font-size: 0.8rem;
+  }
+
+  .card-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 10px;
+    min-width: 0;
+  }
+
+  .card-link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+    font-weight: 600;
+    color: var(--ccst-ink-body);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .card-link:hover {
+    color: var(--ccst-accent);
+    text-decoration: underline;
+  }
+
+  .card-links-empty {
     color: var(--ccst-ink-muted);
+  }
+
+  .card-cta {
+    appearance: none;
+    border: 0;
+    padding: 0;
+    background: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 24px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--ccst-accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .card-cta:hover {
+    color: var(--ccst-accent-hover);
+    text-decoration: underline;
+  }
+
+  /* No diretório o cartão inteiro abre o perfil; os links ficam acima desta área */
+  .member-card .card-cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
   }
 
   /* Directory controls */
@@ -593,10 +662,7 @@
   }
 
   .member-card {
-    appearance: none;
-    width: 100%;
-    text-align: left;
-    font-family: var(--ccst-font);
+    position: relative;
     background-color: var(--ccst-surface);
     border: 1px solid var(--ccst-border);
     border-radius: var(--ccst-radius-card);
@@ -652,33 +718,6 @@
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-
-  .member-card-footer {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid var(--ccst-border-subtle);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 0.82rem;
-  }
-
-  .member-card-links-summary {
-    color: var(--ccst-ink-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .member-card-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-weight: 600;
-    color: var(--ccst-accent);
-    flex-shrink: 0;
   }
 
   .directory-empty {

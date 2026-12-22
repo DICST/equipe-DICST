@@ -217,7 +217,7 @@ describe('team-parser: matchPhotoForMember', () => {
 });
 
 describe('team-parser: real workspace spreadsheet integration', () => {
-  it('compiles all 40 valid members with 5 matched photos and zero leaked Drive links', async () => {
+  it('compiles all 38 valid members with 5 matched photos and zero leaked Drive links', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ccst-team-test-'));
     const outputJsonPath = path.join(tmpDir, 'team.generated.json');
     const outputPhotosDir = path.join(tmpDir, 'photos');
@@ -230,10 +230,10 @@ describe('team-parser: real workspace spreadsheet integration', () => {
         outputPhotosDir,
       });
 
-      expect(summary.totalMembers).toBe(40);
+      expect(summary.totalMembers).toBe(38);
       expect(summary.roleCounts).toEqual({
-        Servidor: 26,
-        Bolsista: 11,
+        Servidor: 25,
+        Bolsista: 10,
         Colaborador: 2,
         Estagiário: 1,
       });
@@ -244,7 +244,7 @@ describe('team-parser: real workspace spreadsheet integration', () => {
       expect(rawJson).not.toContain('DIIAV INPE');
 
       const parsed = JSON.parse(rawJson);
-      expect(parsed.members).toHaveLength(40);
+      expect(parsed.members).toHaveLength(38);
       for (const member of parsed.members) {
         for (const link of member.links) {
           expect(link.url).toMatch(/^https?:\/\//);

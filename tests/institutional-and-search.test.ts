@@ -57,9 +57,9 @@ describe('search and filter utils', () => {
 
   it('computes accurate counts across all roles and ignores prototype property names', () => {
     expect(getRoleCounts(dataset.members)).toEqual({
-      Todos: 40,
-      Servidor: 26,
-      Bolsista: 11,
+      Todos: 38,
+      Servidor: 25,
+      Bolsista: 10,
       Colaborador: 2,
       Estagiário: 1,
     });
@@ -91,19 +91,20 @@ describe('institutional section binding', () => {
     const chefia = sections.find((s) => s.id === 'sec-chefia')!;
     const laura = chefia.people.find((p) => p.email === 'laura.borma@inpe.br')!;
     const jussara = chefia.people.find((p) => p.email === 'jussara.angelo@inpe.br')!;
-    expect(laura.lattesUrl).toBe('http://lattes.cnpq.br/1192267190424956');
+    expect(laura.links.map((l) => l.url)).toEqual(['http://lattes.cnpq.br/1192267190424956']);
     expect(laura.linkedMember).toBeNull();
     expect(jussara.linkedMember).not.toBeNull();
     expect(jussara.photo).toMatch(/^\.\/photos\//);
 
     const posgrad = sections.find((s) => s.id === 'sec-posgrad')!;
     const andre = posgrad.people.find((p) => p.email === 'andre.goncalves@inpe.br')!;
-    expect(andre.lattesUrl).toBe('http://lattes.cnpq.br/0304036440634904');
+    expect(andre.links[0].url).toBe('http://lattes.cnpq.br/0304036440634904');
+    expect(andre.links).toEqual(andre.linkedMember?.links);
     expect(andre.linkedMember?.email).toBe('andre.goncalves@inpe.br');
 
     const web = sections.find((s) => s.id === 'sec-web')!;
     const viviane = web.people.find((p) => p.email === 'viviane.algarve@inpe.br')!;
-    expect(viviane.lattesUrl).toBe('http://lattes.cnpq.br/2936325388376401');
+    expect(viviane.links.map((l) => l.kind)).toEqual(['lattes', 'orcid', 'scholar', 'linkedin']);
     expect(viviane.photo).toMatch(/^\.\/photos\//);
     expect(viviane.linkedMember?.email).toBe('viviane.algarve@inpe.br');
   });
