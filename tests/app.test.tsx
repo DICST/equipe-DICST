@@ -26,12 +26,12 @@ describe('CCST / DIIAV Team Page', () => {
     expect(within(nav).getByRole('link', { name: 'Secretaria' })).toHaveAttribute('href', '#sec-secretaria');
     expect(within(nav).getByRole('link', { name: 'Pós-Graduação' })).toHaveAttribute('href', '#sec-posgrad');
     expect(within(nav).getByRole('link', { name: 'Web e Divulgação' })).toHaveAttribute('href', '#sec-web');
-    expect(within(nav).getByRole('link', { name: /Servidores e Bolsistas/i })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: /^Equipe/i })).toHaveAttribute(
       'href',
       '#sec-diretorio',
     );
 
-    expect(screen.getByText('Laura de Simone Borma')).toBeInTheDocument();
+    expect(within(screen.getByTestId('sec-chefia')).getByText('Laura de Simone Borma')).toBeInTheDocument();
     expect(screen.getByText('Franciele Silveira')).toBeInTheDocument();
     expect(screen.getByText('Luis Campos')).toBeInTheDocument();
     expect(screen.queryByText('DIIAV INPE')).not.toBeInTheDocument();

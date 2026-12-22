@@ -45,7 +45,7 @@ export default function App() {
       { id: 'sec-chefia', label: 'Chefia' },
       {
         id: 'sec-diretorio',
-        label: 'Servidores e Bolsistas',
+        label: 'Equipe',
         count: dataset.totalMembers,
       },
       ...supportSections.map((sec) => ({
