@@ -55,27 +55,6 @@ export function DirectorySection({
         <h2 id="sec-diretorio-heading" className="section-title">
           Servidores, Bolsistas e Colaboradores
         </h2>
-        <p className="section-subtitle">
-          Perfis compilados da planilha oficial 2026–2027 do CCST/DIIAV. Consulte também o{' '}
-          <a
-            href="http://www.inpe.br/institucional/sobre_inpe/organograma/orgUnidade.php?siglaUnidade=COCST"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-link"
-          >
-            Organograma
-          </a>{' '}
-          e os{' '}
-          <a
-            href="http://www.inpe.br/institucional/quem_quem/colaboradores/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-link"
-          >
-            Colaboradores INPE
-          </a>
-          .
-        </p>
       </div>
 
       <div className="directory-controls">

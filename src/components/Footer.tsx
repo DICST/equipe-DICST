@@ -29,15 +29,6 @@ export function Footer({ matchedPhotosCount, totalMembers }: FooterProps) {
             <span>Portal CCST/DIIAV</span>
             <ExternalLinkIcon width={14} height={14} />
           </a>
-          <a
-            href="http://www.inpe.br/institucional/sobre_inpe/organograma/orgUnidade.php?siglaUnidade=COCST"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="footer-link"
-          >
-            <span>Organograma</span>
-            <ExternalLinkIcon width={14} height={14} />
-          </a>
           <a href="#topo" className="footer-top-link">
             <ArrowUpIcon width={14} height={14} />
             <span>Voltar ao topo</span>
