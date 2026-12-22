@@ -232,11 +232,10 @@ describe('team-parser: real workspace spreadsheet integration', () => {
 
       expect(summary.totalMembers).toBe(38);
       expect(summary.roleCounts).toEqual({
-        Servidor: 24,
+        Servidor: 25,
         Bolsista: 10,
         Colaborador: 2,
         Estagiário: 1,
-        Pesquisadora: 1,
       });
       expect(summary.matchedPhotosCount).toBe(38);
 

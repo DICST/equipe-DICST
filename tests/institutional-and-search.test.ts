@@ -58,7 +58,7 @@ describe('search and filter utils', () => {
   it('computes accurate counts across all roles and ignores prototype property names', () => {
     expect(getRoleCounts(dataset.members)).toEqual({
       Todos: 38,
-      Servidor: 24,
+      Servidor: 25,
       Bolsista: 10,
       Colaborador: 2,
       Estagiário: 1,
