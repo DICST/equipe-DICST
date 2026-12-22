@@ -217,7 +217,7 @@ describe('team-parser: matchPhotoForMember', () => {
 });
 
 describe('team-parser: real workspace spreadsheet integration', () => {
-  it('compiles all 38 valid members with 5 matched photos and zero leaked Drive links', async () => {
+  it('compiles all 38 valid members with 38 matched photos and zero leaked Drive links', async () => {
     const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'ccst-team-test-'));
     const outputJsonPath = path.join(tmpDir, 'team.generated.json');
     const outputPhotosDir = path.join(tmpDir, 'photos');
@@ -232,12 +232,13 @@ describe('team-parser: real workspace spreadsheet integration', () => {
 
       expect(summary.totalMembers).toBe(38);
       expect(summary.roleCounts).toEqual({
-        Servidor: 25,
+        Servidor: 24,
         Bolsista: 10,
         Colaborador: 2,
         Estagiário: 1,
+        Pesquisadora: 1,
       });
-      expect(summary.matchedPhotosCount).toBe(5);
+      expect(summary.matchedPhotosCount).toBe(38);
 
       const rawJson = await fs.readFile(outputJsonPath, 'utf8');
       expect(rawJson).not.toContain('drive.google.com');
@@ -254,7 +255,7 @@ describe('team-parser: real workspace spreadsheet integration', () => {
       expect(aline?.name).toBe('Aline Anderson de Castro');
 
       const copiedPhotos = await fs.readdir(outputPhotosDir);
-      expect(copiedPhotos).toHaveLength(5);
+      expect(copiedPhotos).toHaveLength(38);
     } finally {
       await fs.rm(tmpDir, { recursive: true, force: true });
     }
