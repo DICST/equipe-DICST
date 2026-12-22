@@ -50,7 +50,7 @@ export const INSTITUTIONAL_SECTIONS: InstitutionalSectionConfig[] = [
     navLabel: 'Secretaria',
     title: 'Secretaria',
     subtitle: 'Atendimento administrativo e suporte institucional da DIIAV',
-    contactEmails: [{ label: 'Contato institucional', email: 'secretaria-diiav@inpe.br' }],
+    contactEmails: [{ label: 'Contato institucional', email: 'secretaria.diiav@inpe.br' }],
     people: [
       {
         id: 'franciele-silveira',
